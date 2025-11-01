@@ -1,6 +1,22 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { AppComponent } from './app/app.component';
+import { importProvidersFrom } from '@angular/core';
+import { HttpClientModule } from '@angular/common/http';
+import { AuthModule } from '@auth0/auth0-angular';
+import { environment } from './environments/environment';
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+bootstrapApplication(AppComponent, {
+  providers: [
+    importProvidersFrom(
+      HttpClientModule,
+      AuthModule.forRoot({
+        domain: environment.NG_APP_AUTH0_DOMAIN,
+        clientId: environment.NG_APP_AUTH0_CLIENT_ID,
+        authorizationParams: {
+          audience: environment.NG_APP_AUTH0_AUDIENCE,
+          redirect_uri: window.location.origin
+        }
+      })
+    )
+  ]
+}).catch(err => console.error(err));

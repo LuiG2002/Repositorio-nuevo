@@ -1,1 +1,26 @@
-<router-outlet></router-outlet>
+<div style="text-align:center; margin-top:20px;">
+  <h1>Reportes Urbanos</h1>
+
+  <ng-container *ngIf="!(auth.isAuthenticated$ | async); else dentro">
+    <p>Inicia sesión para acceder al mapa</p>
+    <button (click)="auth.loginWithRedirect()">Iniciar sesión</button>
+  </ng-container>
+
+  <ng-template #dentro>
+    <p>Sesión iniciada ✅</p>
+    <button (click)="logout()">Cerrar sesión</button>
+    <hr />
+    <div id="map" style="height: 80vh; width: 100%;"></div>
+
+    <div style="margin-top: 10px;">
+      <p *ngIf="coordenadas" style="font-weight: bold;">Último punto: {{ coordenadas }}</p>
+
+      <h4>Coordenadas guardadas:</h4>
+      <ul style="max-height: 200px; overflow-y: auto;">
+        <li *ngFor="let punto of coordenadasGuardadas">
+          {{ punto.lat.toFixed(6) }}, {{ punto.lng.toFixed(6) }}
+        </li>
+      </ul>
+    </div>
+  </ng-template>
+</div>
