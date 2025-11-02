@@ -1,26 +1,69 @@
-<div style="text-align:center; margin-top:20px;">
-  <h1>Reportes Urbanos</h1>
+<div class="app-top">
+  <header class="appbar">
+    <div class="brand"><span class="dot"></span><h1>Reportes Urbanos</h1></div>
+    <nav class="nav">
+      <button class="nav-btn">Inicio</button>
+      <button class="nav-btn">GR</button>
+      <button class="nav-btn">VR</button>
+    </nav>
+    <div class="actions"><button class="btn ghost" (click)="logout()">Salir</button></div>
+  </header>
 
-  <ng-container *ngIf="!(auth.isAuthenticated$ | async); else dentro">
-    <p>Inicia sesión para acceder al mapa</p>
-    <button (click)="auth.loginWithRedirect()">Iniciar sesión</button>
-  </ng-container>
+  <main class="container">
+    <p class="subtitle">Genera y envía reportes con ubicación geográfica</p>
 
-  <ng-template #dentro>
-    <p>Sesión iniciada ✅</p>
-    <button (click)="logout()">Cerrar sesión</button>
-    <hr />
-    <div id="map" style="height: 80vh; width: 100%;"></div>
+    <!-- 👇 ‘card’ ensancha, centra y da elevación -->
+    <section class="card sheet">
+      <form class="form-grid" (submit)="$event.preventDefault()">
+        <div class="field span-2">
+          <label for="tipo">Tipo de reporte</label>
+          <select id="tipo" class="input">
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option>Bache</option><option>Alcantarillado</option>
+            <option>Alumbrado</option><option>Residuos</option>
+          </select>
+        </div>
 
-    <div style="margin-top: 10px;">
-      <p *ngIf="coordenadas" style="font-weight: bold;">Último punto: {{ coordenadas }}</p>
+        <div class="field">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" class="input" rows="4" placeholder="Describe el problema..."></textarea>
+        </div>
 
-      <h4>Coordenadas guardadas:</h4>
-      <ul style="max-height: 200px; overflow-y: auto;">
-        <li *ngFor="let punto of coordenadasGuardadas">
-          {{ punto.lat.toFixed(6) }}, {{ punto.lng.toFixed(6) }}
-        </li>
-      </ul>
-    </div>
-  </ng-template>
+        <div class="field span-2">
+          <label for="direccion">Dirección</label>
+          <input id="direccion" class="input" placeholder="Ej. Col. Escalón, Calle X #123" />
+        </div>
+
+        <div class="field span-2">
+          <label>Mapa</label>
+          <div id="map" class="map"></div>
+
+          <div class="coords">
+            <div class="chip">
+              <span class="chip-label">Lat</span>
+              <input class="input sm" [value]="coordenadasGuardadas.length ? (coordenadasGuardadas[0].lat | number:'1.6-6') : ''" readonly />
+            </div>
+            <div class="chip">
+              <span class="chip-label">Lng</span>
+              <input class="input sm" [value]="coordenadasGuardadas.length ? (coordenadasGuardadas[0].lng | number:'1.6-6') : ''" readonly />
+            </div>
+            <span class="muted" *ngIf="coordenadas">Último punto: {{ coordenadas }}</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="foto">Foto</label>
+          <div class="file-row">
+            <input id="foto" type="file" class="input file" accept="image/*" />
+            <button type="button" class="btn ghost">Subir</button>
+          </div>
+        </div>
+
+        <div class="actions-row span-2">
+          <button type="button" class="btn outline" (click)="centrarEnMiUbicacion()">Mi ubicación</button>
+          <button type="submit" class="btn primary">Guardar</button>
+        </div>
+      </form>
+    </section>
+  </main>
 </div>
