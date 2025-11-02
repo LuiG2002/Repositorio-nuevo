@@ -1,17 +1,16 @@
 import { inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { CanActivateFn } from '@angular/router';
 import { AuthService } from '@auth0/auth0-angular';
-import { map, take } from 'rxjs/operators';
+import { tap } from 'rxjs/operators';
 
-export const authGuard = () => {
+export const authGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
-  const router = inject(Router);
+
   return auth.isAuthenticated$.pipe(
-    take(1),
-    map(ok => {
-      if (ok) return true;
-      auth.loginWithRedirect({ appState: { target: router.url || '/' } });
-      return false;
+    tap(isAuthenticated => {
+      if (!isAuthenticated) {
+        auth.loginWithRedirect();
+      }
     })
   );
 };

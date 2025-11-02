@@ -1,8 +1,10 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './auth.guard';
 import { MapaComponent } from './mapa/mapa.component';
+import { VerComponent } from './reportes/ver/ver.component';
+import { authGuard } from './auth.guard';
 
 export const routes: Routes = [
-  { path: '', canActivate: [authGuard], component: MapaComponent },
+  { path: '', component: MapaComponent, canActivate: [authGuard] },
+  { path: 'ver-reportes', component: VerComponent, canActivate: [authGuard] },
   { path: '**', redirectTo: '' }
 ];

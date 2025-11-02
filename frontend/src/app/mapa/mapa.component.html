@@ -1,12 +1,19 @@
 <div class="app-top">
   <header class="appbar">
-    <div class="brand"><span class="dot"></span><h1>Reportes Urbanos</h1></div>
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>Reportes Urbanos</h1>
+    </div>
+
     <nav class="nav">
-      <button class="nav-btn">Inicio</button>
-      <button class="nav-btn">GR</button>
-      <button class="nav-btn">VR</button>
+      <button class="nav-btn" routerLink="/">Inicio</button>
+      <button class="nav-btn" routerLink="/">GR</button>
+      <button class="nav-btn" routerLink="/ver-reportes">VR</button>
     </nav>
-    <div class="actions"><button class="btn ghost" (click)="logout()">Salir</button></div>
+
+    <div class="actions">
+      <button class="btn ghost" (click)="logout()">Salir</button>
+    </div>
   </header>
 
   <main class="container">
@@ -19,8 +26,10 @@
           <label for="tipo">Tipo de reporte</label>
           <select id="tipo" class="input">
             <option value="" disabled selected>Selecciona una opción</option>
-            <option>Bache</option><option>Alcantarillado</option>
-            <option>Alumbrado</option><option>Residuos</option>
+            <option>Bache</option>
+            <option>Alcantarillado</option>
+            <option>Alumbrado</option>
+            <option>Residuos</option>
           </select>
         </div>
 
@@ -41,11 +50,19 @@
           <div class="coords">
             <div class="chip">
               <span class="chip-label">Lat</span>
-              <input class="input sm" [value]="coordenadasGuardadas.length ? (coordenadasGuardadas[0].lat | number:'1.6-6') : ''" readonly />
+              <input
+                class="input sm"
+                [value]="coordenadasGuardadas.length ? (coordenadasGuardadas[0].lat | number: '1.6-6') : ''"
+                readonly
+              />
             </div>
             <div class="chip">
               <span class="chip-label">Lng</span>
-              <input class="input sm" [value]="coordenadasGuardadas.length ? (coordenadasGuardadas[0].lng | number:'1.6-6') : ''" readonly />
+              <input
+                class="input sm"
+                [value]="coordenadasGuardadas.length ? (coordenadasGuardadas[0].lng | number: '1.6-6') : ''"
+                readonly
+              />
             </div>
             <span class="muted" *ngIf="coordenadas">Último punto: {{ coordenadas }}</span>
           </div>
