@@ -1,11 +1,11 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { AppComponent } from './app/app.component';
+import { MapaComponent } from './app/mapa/mapa.component';
 import { importProvidersFrom } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http';
 import { AuthModule } from '@auth0/auth0-angular';
 import { environment } from './environments/environment';
 
-bootstrapApplication(AppComponent, {
+bootstrapApplication(MapaComponent, {
   providers: [
     importProvidersFrom(
       HttpClientModule,
